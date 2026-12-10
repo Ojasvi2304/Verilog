@@ -23,7 +23,7 @@ This section documents my Verilog learning and problem-solving practice using [H
 ### Practice Profile
 
 - Platform: [HDLBits](https://hdlbits.01xz.net/wiki/Main_Page)
-- Profile: [My HDLBits Profile][https://hdlbits.01xz.net/wiki/User:Ojasvi-23](https://hdlbits.01xz.net/wiki/Special:VlgStats/463BE34D833FB9CF)
+- Profile: [https://hdlbits.01xz.net/wiki/User:Ojasvi-23](https://hdlbits.01xz.net/wiki/Special:VlgStats/463BE34D833FB9CF)
 
 ### Tools Used
 - Verilog HDL
