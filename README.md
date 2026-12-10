@@ -13,10 +13,10 @@ This section documents my Verilog learning and problem-solving practice using [H
 
 | Topic | Status |
 |---|---|
-| Getting Started | In Progress |
-| Verilog Language | Pending |
-| Combinational Logic | Pending |
-| Sequential Logic | Pending |
+| Getting Started | Completed |
+| Verilog Language | Completed |
+| Combinational Logic | Completed |
+| Sequential Logic | Inprogress |
 | Finite State Machines | Pending |
 | Advanced Circuits | Pending |
 
