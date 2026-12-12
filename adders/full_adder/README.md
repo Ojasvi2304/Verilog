@@ -1,140 +1,263 @@
-# Full Adder: RTL Design, Self-Checking Testbench & Mutation Verification
+# Full Adder – Verilog Design and Verification
 
-A 1-bit **full adder** implemented in behavioral Verilog, verified using an exhaustive self-checking testbench, simulated with **Icarus Verilog**, and inspected using **GTKWave**.
+A full adder is a combinational logic circuit that performs the addition of three 1-bit binary inputs and produces a Sum and Carry output.
 
-The testbench is additionally validated through a mutation test (a deliberately injected bug) to demonstrate that it can detect design faults.
+This project covers RTL design using Verilog, exhaustive functional verification through a self-checking testbench, waveform analysis, and mutation testing to validate the effectiveness of the testbench.
 
-|                        |                                                |
-| ---------------------- | ---------------------------------------------- |
-| **Language**           | Verilog-2001                                   |
-| **Simulator**          | Icarus Verilog (`iverilog` / `vvp`)            |
-| **Waveform Viewer**    | GTKWave                                        |
-| **RTL Visualization**  | RapidRTL                                       |
-| **Verification Style** | Exhaustive, directed, self-checking            |
-| **Coverage**           | 8 / 8 input combinations (100% of input space) |
+![Platform](https://img.shields.io/badge/Platform-PC-lightgrey)
+![HDL](https://img.shields.io/badge/HDL-Verilog--2001-blue)
+![Simulator](https://img.shields.io/badge/Simulator-Icarus_Verilog-orange)
+![Waveform Viewer](https://img.shields.io/badge/Waveform-GTKWave-green)
+![RTL Visualization](https://img.shields.io/badge/RTL%20Visualization-RapidRTL-purple)
+![Editor](https://img.shields.io/badge/Editor-VS_Code-blue)
+![Version Control](https://img.shields.io/badge/Version_Control-GitHub-black)
 
 ---
 
 ## Table of Contents
 
-1. Overview
-2. Theory of Operation
-3. Design (RTL)
-4. Gate-Level Schematic
-5. Testbench Architecture
-6. Simulation Results
-7. Mutation Test: Proving the Testbench Works
-8. Waveform Analysis
-9. Tools & Platforms
-10. How to Run
-11. Key Learnings
-12. Future Work
-13. License
-14. Author
+- [Overview](#overview)
+- [Theory](#theory)
+- [Design Notes](#design-notes)
+- [Gate-Level Schematic](#gate-level-schematic)
+- [Testbench Architecture](#testbench-architecture)
+- [Test Sequence](#test-sequence)
+- [Simulation Results](#simulation-results)
+- [Mutation Testing](#mutation-testing)
+- [Waveform Analysis](#waveform-analysis)
+- [How to Run](#how-to-run)
+- [Key Learnings](#key-learnings)
+- [Future Work](#future-work)
+- [License](#license)
+- [Author](#author)
 
 ---
 
-## 1. Overview
+## Overview
 
-A full adder adds three single-bit inputs: two operands (`a`, `b`) and a carry-in (`c`). It produces a single-bit **sum** and a **carry-out** (`cout`).
+The full adder has three 1-bit inputs:
 
-**Goals of this project**
+- `a` – First input bit
+- `b` – Second input bit
+- `c` – Carry-in
 
-- Implement a full adder using synthesizable behavioral Verilog.
-- Build a self-checking testbench with explicit expected values.
-- Verify all 2³ = 8 input combinations.
-- Demonstrate verification quality by introducing a deliberate fault and confirming that the testbench detects it.
-- Document the RTL design, simulation and verification workflow.
+It produces two outputs:
 
-**Source files**
+- `sum` – Sum output
+- `cout` – Carry-out
 
-- [Full Adder RTL Design](full_adder.v)
-- [Full Adder Testbench](full_adder_tb.v)
+The circuit performs binary addition:
 
-**Ports**
+\[
+a+b+c = 2 \times cout + sum
+\]
 
-| Port   | Direction | Width | Description |
-| ------ | --------- | ----- | ----------- |
-| `a`    | Input     | 1     | Operand A   |
-| `b`    | Input     | 1     | Operand B   |
-| `c`    | Input     | 1     | Carry-in    |
-| `sum`  | Output    | 1     | Sum bit     |
-| `cout` | Output    | 1     | Carry-out   |
+## Theory
 
----
+The Boolean expressions for a full adder are:
 
-## 2. Theory of Operation
-
-### Boolean equations
+**Sum:**
 
 \[
 sum = a \oplus b \oplus c
 \]
 
+**Carry-out:**
+
 \[
 cout = ab + bc + ca
 \]
 
-- **Sum** is the odd-parity function of the three inputs: it is `1` when an odd number of inputs are `1`.
-- **Carry-out** is the majority function: it is `1` when at least two inputs are `1`.
-
-### Truth table
+### Truth Table
 
 | a | b | c | sum | cout |
-| - | - | - | --- | ---- |
-| 0 | 0 | 0 | 0   | 0    |
-| 0 | 0 | 1 | 1   | 0    |
-| 0 | 1 | 0 | 1   | 0    |
-| 0 | 1 | 1 | 0   | 1    |
-| 1 | 0 | 0 | 1   | 0    |
-| 1 | 0 | 1 | 0   | 1    |
-| 1 | 1 | 0 | 0   | 1    |
-| 1 | 1 | 1 | 1   | 1    |
+|---|---|---|-----|------|
+| 0 | 0 | 0 |  0  |  0   |
+| 0 | 0 | 1 |  1  |  0   |
+| 0 | 1 | 0 |  1  |  0   |
+| 0 | 1 | 1 |  0  |  1   |
+| 1 | 0 | 0 |  1  |  0   |
+| 1 | 0 | 1 |  0  |  1   |
+| 1 | 1 | 0 |  0  |  1   |
+| 1 | 1 | 1 |  1  |  1   |
+
+## Design Notes
+
+The full adder is implemented using **behavioral Verilog**.
+
+- Combinational logic is described using `always @(*)`.
+- XOR operations generate the Sum.
+- AND and OR operations generate the Carry-out.
+- The outputs are declared as `reg` because they are assigned inside an `always` block.
+
+**RTL Source:** [full_adder.v](full_adder.v)
+
+## Gate-Level Schematic
+
+The schematic represents the logic implementation of the full adder using XOR, AND, and OR gates.
+
+[View Full Adder Gate-Level Schematic](images/schematic.png)
+
+## Testbench Architecture
+
+A self-checking testbench was developed to verify the functionality of the full adder.
+
+The testbench includes:
+
+- Exhaustive testing of all 8 possible input combinations.
+- Expected Sum and Carry-out values for each input combination.
+- Comparison of actual outputs with expected outputs.
+- PASS/FAIL messages for each test case.
+- `$monitor` for observing signal changes.
+- `$dumpfile` and `$dumpvars` for generating a VCD waveform file.
+
+**Testbench Source:** [full_adder_tb.v](full_adder_tb.v)
+
+### Testbench Workflow
+
+1. Apply an input combination.
+2. Allow time for the outputs to settle.
+3. Compare actual outputs with expected outputs.
+4. Display the test result.
+5. Repeat for all 8 input combinations.
+6. Finish the simulation.
+
+## Test Sequence
+
+All 8 input combinations are tested.
+
+| Test Case | a | b | c | Expected Sum | Expected Carry |
+|-----------|---|---|---|--------------|----------------|
+| 1 | 0 | 0 | 0 | 0 | 0 |
+| 2 | 0 | 0 | 1 | 1 | 0 |
+| 3 | 0 | 1 | 0 | 1 | 0 |
+| 4 | 0 | 1 | 1 | 0 | 1 |
+| 5 | 1 | 0 | 0 | 1 | 0 |
+| 6 | 1 | 0 | 1 | 0 | 1 |
+| 7 | 1 | 1 | 0 | 0 | 1 |
+| 8 | 1 | 1 | 1 | 1 | 1 |
+
+The input combinations are applied at 6-time-unit intervals, with the outputs checked after a short settling delay.
+
+## Simulation Results
+
+The testbench was simulated using Icarus Verilog.
+
+All 8 test cases passed successfully.
+
+| Parameter | Result |
+|-----------|--------|
+| Total test cases | 8 |
+| Passed | 8 |
+| Failed | 0 |
+| Overall result | PASS |
+
+[View Passing Simulation Output](images/sim_pass.png)
+
+## Mutation Testing
+
+Mutation testing was performed to check whether the testbench could detect an intentional error in the RTL design.
+
+The original Sum expression:
+
+`sum = a ^ b ^ c;`
+
+was modified to:
+
+`sum = a ^ b;`
+
+This intentionally ignores the carry-in input `c`.
+
+The modified design was simulated using the same testbench.
+
+### Mutation Test Results
+
+| Parameter | Result |
+|-----------|--------|
+| Total test cases | 8 |
+| Passed | 4 |
+| Failed | 4 |
+| Overall result | FAIL |
+
+The testbench successfully detected the incorrect Sum output whenever the carry-in affected the expected result.
+
+**Mutation RTL:** [full_adder_bug.v](mutation/full_adder_bug.v)
+
+[View Mutation Test Output](images/sim_fail.png)
+
+## Waveform Analysis
+
+The simulation waveform was generated in VCD format and viewed using GTKWave.
+
+The waveform shows:
+
+- All three input signals (`a`, `b`, and `c`).
+- Sum and Carry-out outputs.
+- Changes in outputs corresponding to the applied input combinations.
+- Correct combinational response of the full adder.
+
+[View Full Adder Simulation Waveform](images/waveform.png)
+
+## How to Run
+
+### 1. Compile the design and testbench
+
+```bash
+iverilog -o full_adder_sim full_adder.v full_adder_tb.v
+```
+
+### 2. Run the simulation
+
+```bash
+vvp full_adder_sim
+```
+
+### 3. View the waveform
+
+```bash
+gtkwave full_adder_tb.vcd
+```
+
+### 4. Run the mutation test
+
+```bash
+iverilog -o full_adder_bug_sim mutation/full_adder_bug.v full_adder_tb.v
+vvp full_adder_bug_sim
+```
+
+**Note:** The design does not specify a `timescale` directive. Simulation time units and precision therefore depend on the simulator defaults.
+
+## Key Learnings
+
+- Understanding combinational logic design using Verilog.
+- Implementing Boolean expressions in RTL.
+- Writing self-checking Verilog testbenches.
+- Applying exhaustive test vectors.
+- Using Icarus Verilog for compilation and simulation.
+- Generating and analysing VCD waveforms using GTKWave.
+- Understanding the importance of verification through mutation testing.
+- Organising RTL design and verification files in GitHub.
+
+## Future Work
+
+- Implement a full adder using structural Verilog.
+- Design a 4-bit ripple-carry adder using multiple full adders.
+- Explore different testbench approaches.
+- Extend verification to larger combinational circuits.
 
 ---
 
-## 3. Design (RTL)
+## License
 
-**Source:** [full_adder.v](full_adder.v)
-
-The full adder is implemented using a behavioral `always @(*)` block.
-
-**Design notes**
-
-- **Purely combinational:** The `always @(*)` block automatically responds to changes in its input signals.
-- **`output reg`:** A Verilog language requirement for signals assigned inside an `always` block. It does not imply a flip-flop; both outputs synthesize to combinational logic.
-- **Blocking assignments:** Used for combinational logic.
-- Every output is assigned on every path, so no latches are inferred.
+This project is licensed under the [MIT License](../../LICENSE).
 
 ---
 
-## 4. Gate-Level Schematic
+## Author
 
-The schematic visualizes the logic implementation of the full adder, generated using **RapidRTL**.
+**Ojasvi Rawat**
 
-[![Full Adder Gate-Level Schematic](images/schematic.png)](images/schematic.png)
+B.Tech – Electronics and Communication Engineering  
+Manipal Institute of Technology, Manipal
 
----
-
-## 5. Testbench Architecture
-
-**Source:** [full_adder_tb.v](full_adder_tb.v)
-
-The testbench is **directed, exhaustive and self-checking**. It applies every possible input combination, compares the DUT outputs against predefined expected values and reports the result without requiring manual waveform inspection.
-
-### Testbench workflow
-
-- **Stimulus generation:** Applies all eight input combinations.
-- **Expected values:** Stores the correct sum and carry-out for each test vector.
-- **Settling delay:** Allows combinational logic to settle before checking outputs.
-- **Comparison:** Compares actual outputs against expected outputs.
-- **Pass/Fail reporting:** Displays the result for every test vector.
-- **Waveform generation:** Generates a VCD file for GTKWave inspection.
-
-### Test sequence
-
-| Test | a | b | c | Expected sum | Expected cout | Applied at |
-| ---- | - | - | - | ------------ | ------------- | ---------- |
-| 1    | 0 | 0 | 0 | 0            | 0             | t = 5      |
-| 2    | 0 | 0 | 1 | 1            | 0             | t = 11     |
-| 3    | 0 | 1 | 0 | 1
+Interested in Digital Design, RTL Design, FPGA and VLSI.
