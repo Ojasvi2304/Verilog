@@ -1,1 +1,7 @@
+# Identify Verilog source files correctly on GitHub
+*.v linguist-language=Verilog
 
+# Exclude generated simulation files from language statistics
+*.vcd linguist-generated=true
+*.out linguist-generated=true
+*_sim linguist-generated=true
