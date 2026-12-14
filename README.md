@@ -17,7 +17,7 @@ My practice involves implementing digital circuits, understanding combinational 
 
 I use [HDLBits](https://hdlbits.01xz.net/wiki/Main_Page) for Verilog problem-solving and concept practice, alongside independent RTL design and simulation exercises.
 
-**HDLBits Profile:** [Ojasvi-23](https://hdlbits.01xz.net/wiki/User:Ojasvi-23)
+**HDLBits Profile:** [Ojasvi-23](https://hdlbits.01xz.net/wiki/Special:VlgStats/463BE34D833FB9CF)
 
 ### Tools & Platforms
 
