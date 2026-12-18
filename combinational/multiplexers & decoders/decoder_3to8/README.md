@@ -142,9 +142,6 @@ All eight test cases passed successfully.
 | Overall result | PASS |
 
 **Simulation Output:**
-
-[![Decoder Simulation Output](screenshots/decoder_simulation_output.png)](screenshots/decoder_simulation_output.png)
-
 [Click here to view the full simulation output](screenshots/decoder_simulation_output.png)
 
 ## Waveform Analysis
@@ -162,9 +159,6 @@ The waveform shows:
 The waveform confirms that the decoder produces the correct one-hot output for all eight input combinations.
 
 **Simulation Waveform:**
-
-[![Decoder Waveform](screenshots/decoder_waveform.png)](screenshots/decoder_waveform.png)
-
 [Click here to view the full decoder waveform](screenshots/decoder_waveform.png)
 
 ## How to Run
