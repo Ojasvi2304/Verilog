@@ -113,9 +113,7 @@ The schematic was generated using **RapidRTL** from the behavioral Verilog descr
 
 It illustrates the equality and less-than comparison blocks along with the selection logic used to generate the three outputs.
 
-[![4-Bit Comparator RapidRTL Schematic](screenshots/rapidrtl_diagram.png)](screenshots/rapidrtl_diagram.png)
-
-[View Full RapidRTL Logic Diagram](screenshots/rapidrtl_diagram.png)
+[View 4-Bit Comparator RapidRTL Schematic](screenshots/rapidrtl_diagram.png)
 
 ## Testbench Architecture
 
@@ -185,8 +183,6 @@ All 256 test cases passed successfully.
 | Failed | 0 |
 | Overall result | PASS |
 
-[![Passing Simulation Output](screenshots/simulation_pass.png)](screenshots/simulation_pass.png)
-
 [View Passing Simulation Output](screenshots/simulation_pass.png)
 
 ## Mutation Testing
@@ -218,8 +214,6 @@ This deliberately reverses the equality condition.
 
 The testbench successfully detected the incorrect equality behaviour.
 
-[![Mutation Test 1](screenshots/mutation_1.png)](screenshots/mutation_1.png)
-
 [View Mutation Test 1 Output](screenshots/mutation_1.png)
 
 ### Mutation 2 – Less Than Condition
@@ -247,8 +241,6 @@ The 16 passing cases correspond to equal input pairs, for which the equality con
 
 The testbench successfully detected the incorrect comparison behaviour.
 
-[![Mutation Test 2](screenshots/mutation_2.png)](screenshots/mutation_2.png)
-
 [View Mutation Test 2 Output](screenshots/mutation_2.png)
 
 Both mutations were successfully detected, demonstrating the effectiveness of the self-checking testbench.
@@ -272,8 +264,6 @@ The output bus mapping is:
 - `out_tb[2]` – G (Greater Than)
 
 The waveform demonstrates the changes in the comparator outputs corresponding to the applied input combinations.
-
-[![4-Bit Comparator Waveform](screenshots/waveform.png)](screenshots/waveform.png)
 
 [View Full Simulation Waveform](screenshots/waveform.png)
 
@@ -333,7 +323,7 @@ Restore the original RTL after mutation testing.
 
 ## License
 
-This project is licensed under the [MIT License](../LICENSE).
+This project is licensed under the [MIT License](../../LICENSE).
 
 ---
 
