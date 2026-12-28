@@ -249,7 +249,7 @@ vvp full_adder_bug_sim
 
 ## License
 
-This project is licensed under the [MIT License](../../LICENSE).
+This project is licensed under the [MIT License](../../../LICENSE).
 
 ---
 
