@@ -222,7 +222,7 @@ The terminal displays individual PASS messages and the final verification summar
 
 ## License
 
-This project is licensed under the [MIT License](../../LICENSE).
+This project is licensed under the [MIT License](../../../LICENSE).
 
 ---
 
